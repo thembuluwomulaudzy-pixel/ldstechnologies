@@ -1,0 +1,171 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run LDS Technologies PHP website",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-S",
+				"localhost:8000"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Locate PHP installation",
+			"type": "shell",
+			"command": "Get-ChildItem",
+			"args": [
+				"-Path",
+				"C:\\php\\php.exe",
+				"C:\\xampp\\php\\php.exe",
+				"C:\\laragon\\bin\\php\\php.exe",
+				"C:\\Program Files\\PHP\\php.exe",
+				"-ErrorAction",
+				"SilentlyContinue"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Check PHP package availability",
+			"type": "shell",
+			"command": "winget",
+			"args": [
+				"search",
+				"--id",
+				"PHP.PHP",
+				"--source",
+				"winget"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Install PHP 8.4",
+			"type": "shell",
+			"command": "winget",
+			"args": [
+				"install",
+				"--id",
+				"PHP.PHP.8.4",
+				"--exact",
+				"--accept-package-agreements",
+				"--accept-source-agreements"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Find installed PHP executable",
+			"type": "shell",
+			"command": "Get-ChildItem",
+			"args": [
+				"-Path",
+				"C:\\Users\\SDC29\\AppData\\Local\\Microsoft\\WinGet\\Packages",
+				"-Filter",
+				"php.exe",
+				"-Recurse",
+				"-ErrorAction",
+				"SilentlyContinue"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Run LDS Technologies PHP website (full path)",
+			"type": "shell",
+			"command": "C:\\Users\\SDC29\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.exe",
+			"args": [
+				"-S",
+				"localhost:8000"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Initialize local Git repository",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"init",
+				"-b",
+				"main"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Connect GitHub remote",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"remote",
+				"add",
+				"origin",
+				"https://github.com/thembuluwomulaudzy-pixel/ldstechnologies.git"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Fetch GitHub repository",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"fetch",
+				"origin"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Configure Git author",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"config",
+				"user.name",
+				"thembuluwomulaudzy-pixel"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Configure Git email",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"config",
+				"user.email",
+				"thembuluwomulaudzy-pixel@users.noreply.github.com"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Stage website files",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"add",
+				"-A"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
