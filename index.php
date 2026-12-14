@@ -208,7 +208,7 @@ $year = date('Y');
                 <h2>Have a project or a device in mind?</h2>
                 <p>Tell us what you need. Our team will respond with clear advice and a quote tailored to you.</p>
                 <div class="contact-details">
-                    <a href="tel:+263778672482"><span>Call</span>+263 778 672 482</a>
+                    <a href="tel:+263778672481"><span>Call</span>+263 778 672 481</a>
                     <a href="mailto:info.ldstechnologies@gmail.com"><span>Email</span>info.ldstechnologies@gmail.com</a>
                     <div><span>Hours</span>Mon–Sat · 8:00–18:00</div>
                 </div>
