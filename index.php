@@ -213,10 +213,14 @@ $year = date('Y');
                     <div><span>Hours</span>Mon–Fri · 8:00–17:00 · Sat closed · Sun · 8:00–16:00</div>
                 </div>
             </div>
-            <form class="contact-form" id="contact-form">
+            <form class="contact-form" id="contact-form" action="https://formsubmit.co/info.ldstechnologies@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="New LDS Technologies enquiry">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="https://ldstechnologies-8ywb.vercel.app/?sent=true">
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
                 <div class="form-row">
                     <label>Full name<input type="text" name="name" required placeholder="Your name"></label>
-                    <label>Phone number<input type="tel" name="phone" required placeholder="+260 ..."></label>
+                    <label>Phone number<input type="tel" name="phone" required placeholder="+263 ..."></label>
                 </div>
                 <label>Email address<input type="email" name="email" required placeholder="you@example.com"></label>
                 <label>What can we help with?

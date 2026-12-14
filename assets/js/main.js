@@ -2,9 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/fireba
 import {
     getFirestore,
     collection,
-    getDocs,
-    addDoc,
-    serverTimestamp
+    getDocs
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
@@ -243,16 +241,34 @@ async function submitInquiry(event) {
     status.textContent = "";
 
     try {
-        if (state.db) {
-            await addDoc(collection(state.db, "inquiries"), { ...data, createdAt: serverTimestamp() });
-            status.textContent = "Thank you — your inquiry has been sent.";
-        } else {
-            status.textContent = "Thank you — your inquiry is ready. Please call or email us to complete it.";
+        const response = await fetch("https://formsubmit.co/ajax/info.ldstechnologies@gmail.com", {
+            method: "POST",
+            headers: {
+                "Accept": "application/json"
+            },
+            body: new FormData(form)
+        });
+        const result = await response.json();
+
+        if (!response.ok || result.success !== "success") {
+            throw new Error(result.message || "The email service rejected the inquiry.");
         }
+
+        status.textContent = "Thank you — your inquiry has been sent.";
         form.reset();
     } catch (error) {
         console.error("Inquiry submission failed:", error);
-        status.textContent = "We could not send your inquiry. Please call or email us.";
+        status.textContent = "We could not send your inquiry. Opening your email app so you can send it directly.";
+        const subject = encodeURIComponent(`LDS Technologies enquiry — ${data.service}`);
+        const body = encodeURIComponent([
+            `Name: ${data.name}`,
+            `Phone: ${data.phone}`,
+            `Email: ${data.email}`,
+            `Service: ${data.service}`,
+            "",
+            data.message
+        ].join("\n"));
+        window.location.href = `mailto:info.ldstechnologies@gmail.com?subject=${subject}&body=${body}`;
     } finally {
         submit.disabled = false;
         submit.textContent = "Send inquiry";

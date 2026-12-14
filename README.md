@@ -22,7 +22,10 @@ A responsive PHP storefront for LDS Technologies with a Firebase/Firestore-ready
    - `price` (number)
    - `badge` (string, optional)
    - `image` (URL string)
-4. Create a Firestore collection named `inquiries`. The website writes submitted contact forms to it.
-5. Configure Firestore security rules for your production requirements. The public Firebase configuration is not a secret.
+4. Configure Firestore security rules for your production requirements. The public Firebase configuration is not a secret.
 
-Until Firebase is configured, the site automatically uses its built-in sample product catalog and explains that inquiries need to be completed by phone or email.
+Until Firebase is configured, the site automatically uses its built-in sample product catalog.
+
+## Inquiry email delivery
+
+The contact form sends submissions to `info.ldstechnologies@gmail.com` through FormSubmit. On the first submission, FormSubmit sends an activation email to that address; confirm it before expecting inquiries to arrive.
