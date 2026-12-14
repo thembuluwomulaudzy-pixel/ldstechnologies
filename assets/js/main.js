@@ -229,52 +229,6 @@ function showToast(message) {
     showToast.timer = setTimeout(() => elements.toast.classList.remove("show"), 2600);
 }
 
-async function submitInquiry(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const status = form.querySelector(".form-status");
-    const submit = form.querySelector('[type="submit"]');
-    const data = Object.fromEntries(new FormData(form).entries());
-
-    submit.disabled = true;
-    submit.textContent = "Sending...";
-    status.textContent = "";
-
-    try {
-        const response = await fetch("https://formsubmit.co/ajax/info.ldstechnologies@gmail.com", {
-            method: "POST",
-            headers: {
-                "Accept": "application/json"
-            },
-            body: new FormData(form)
-        });
-        const result = await response.json();
-
-        if (!response.ok || result.success !== "success") {
-            throw new Error(result.message || "The email service rejected the inquiry.");
-        }
-
-        status.textContent = "Thank you — your inquiry has been sent.";
-        form.reset();
-    } catch (error) {
-        console.error("Inquiry submission failed:", error);
-        status.textContent = "We could not send your inquiry. Opening your email app so you can send it directly.";
-        const subject = encodeURIComponent(`LDS Technologies enquiry — ${data.service}`);
-        const body = encodeURIComponent([
-            `Name: ${data.name}`,
-            `Phone: ${data.phone}`,
-            `Email: ${data.email}`,
-            `Service: ${data.service}`,
-            "",
-            data.message
-        ].join("\n"));
-        window.location.href = `mailto:info.ldstechnologies@gmail.com?subject=${subject}&body=${body}`;
-    } finally {
-        submit.disabled = false;
-        submit.textContent = "Send inquiry";
-    }
-}
-
 document.querySelectorAll(".filter").forEach(button => {
     button.addEventListener("click", () => {
         state.filter = button.dataset.filter;
@@ -347,7 +301,10 @@ document.querySelectorAll("[data-service]").forEach(link => {
     });
 });
 
-document.querySelector("#contact-form").addEventListener("submit", submitInquiry);
+if (new URLSearchParams(window.location.search).get("sent") === "true") {
+    document.querySelector("#contact-form .form-status").textContent =
+        "Thank you — your inquiry has been sent.";
+}
 
 renderCart();
 loadProducts();
