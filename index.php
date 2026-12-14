@@ -210,7 +210,7 @@ $year = date('Y');
                 <div class="contact-details">
                     <a href="tel:+263778672481"><span>Call</span>+263 778 672 481</a>
                     <a href="mailto:info.ldstechnologies@gmail.com"><span>Email</span>info.ldstechnologies@gmail.com</a>
-                    <div><span>Hours</span>Mon–Sat · 8:00–18:00</div>
+                    <div><span>Hours</span>Mon–Fri · 8:00–17:00 · Sat closed · Sun · 8:00–16:00</div>
                 </div>
             </div>
             <form class="contact-form" id="contact-form">
