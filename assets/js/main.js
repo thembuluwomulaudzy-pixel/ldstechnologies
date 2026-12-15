@@ -7,78 +7,50 @@ import {
 import { firebaseConfig } from "./firebase-config.js";
 
 const fallbackProducts = [
-    {
-        id: "phone-1",
-        name: "Nova X Pro",
-        category: "Phones",
-        description: "5G smartphone · 256GB · AMOLED",
-        price: 799,
-        badge: "New",
-        image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85"
-    },
-    {
-        id: "laptop-1",
-        name: "LDS AirBook 14",
-        category: "Laptops",
-        description: "Ultra-light laptop · 16GB · 512GB SSD",
-        price: 999,
-        badge: "Popular",
-        image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=85"
-    },
-    {
-        id: "accessory-1",
-        name: "Pulse ANC Headphones",
-        category: "Accessories",
-        description: "Wireless headphones · Active noise cancellation",
-        price: 149,
-        badge: "Hot",
-        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85"
-    },
-    {
-        id: "phone-2",
-        name: "Nova Lite",
-        category: "Phones",
-        description: "Long battery · 128GB · 48MP camera",
-        price: 329,
-        badge: "Value",
-        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85"
-    },
-    {
-        id: "laptop-2",
-        name: "LDS Studio 15",
-        category: "Laptops",
-        description: "Performance laptop · 32GB · RTX graphics",
-        price: 1499,
-        badge: "Pro",
-        image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=700&q=85"
-    },
-    {
-        id: "accessory-2",
-        name: "Charge Dock 3-in-1",
-        category: "Accessories",
-        description: "Fast wireless charging for phone, watch & buds",
-        price: 89,
-        badge: "New",
-        image: "https://images.unsplash.com/photo-1587033411391-5d9e51cce126?auto=format&fit=crop&w=700&q=85"
-    },
-    {
-        id: "accessory-3",
-        name: "Arc Bluetooth Speaker",
-        category: "Accessories",
-        description: "Portable speaker · 20-hour battery · IPX7",
-        price: 119,
-        badge: "Bestseller",
-        image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=85"
-    },
-    {
-        id: "phone-3",
-        name: "Nova Fold",
-        category: "Phones",
-        description: "Foldable display · 512GB · Pro camera",
-        price: 1299,
-        badge: "Flagship",
-        image: "https://images.unsplash.com/photo-1610945412534-380f8f4c31fd?auto=format&fit=crop&w=700&q=85"
-    }
+    { id: "samsung-a06-4-64", name: "Samsung Galaxy A06 4/64GB", category: "Phones", description: "Samsung · 4GB RAM · 64GB storage", price: 126, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-a06-4-128", name: "Samsung Galaxy A06 4/128GB", category: "Phones", description: "Samsung · 4GB RAM · 128GB storage", price: 137, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-a07s-4-64", name: "Samsung Galaxy A07s 4/64GB", category: "Phones", description: "Samsung · 4GB RAM · 64GB storage", price: 128, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-a07-4-64", name: "Samsung Galaxy A07 4/64GB", category: "Phones", description: "Samsung · 4GB RAM · 64GB storage", price: 128, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-a07-4-128", name: "Samsung Galaxy A07 4/128GB", category: "Phones", description: "Samsung · 4GB RAM · 128GB storage", price: 147, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-a16-4-128", name: "Samsung Galaxy A16 4/128GB", category: "Phones", description: "Samsung · 4GB RAM · 128GB storage", price: 178, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-a17-4-128", name: "Samsung Galaxy A17 4/128GB", category: "Phones", description: "Samsung · 4GB RAM · 128GB storage", price: 183, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-a18-4-128", name: "Samsung Galaxy A18 4/128GB", category: "Phones", description: "Samsung · 4GB RAM · 128GB storage", price: 210, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-a26-6-128", name: "Samsung Galaxy A26 6/128GB", category: "Phones", description: "Samsung · 6GB RAM · 128GB storage", price: 235, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-a27-6-128", name: "Samsung Galaxy A27 6/128GB", category: "Phones", description: "Samsung · 6GB RAM · 128GB storage", price: 265, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-a36-8-128", name: "Samsung Galaxy A36 8/128GB", category: "Phones", description: "Samsung · 8GB RAM · 128GB storage", price: 270, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-a37-8-128", name: "Samsung Galaxy A37 8/128GB", category: "Phones", description: "Samsung · 8GB RAM · 128GB storage", price: 320, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-a56-8-128", name: "Samsung Galaxy A56 8/128GB", category: "Phones", description: "Samsung · 8GB RAM · 128GB storage", price: 360, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-a56-8-256", name: "Samsung Galaxy A56 8/256GB", category: "Phones", description: "Samsung · 8GB RAM · 256GB storage", price: 385, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-a57-8-256", name: "Samsung Galaxy A57 8/256GB", category: "Phones", description: "Samsung · 8GB RAM · 256GB storage", price: 480, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-a57-8-128", name: "Samsung Galaxy A57 8/128GB", category: "Phones", description: "Samsung · 8GB RAM · 128GB storage", price: 400, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-m07-4-64", name: "Samsung Galaxy M07 4/64GB", category: "Phones", description: "Samsung · 4GB RAM · 64GB storage", price: 124, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-m17-4-128", name: "Samsung Galaxy M17 4/128GB", category: "Phones", description: "Samsung · 4GB RAM · 128GB storage", price: 190, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-m17e-4-128", name: "Samsung Galaxy M17e 4/128GB", category: "Phones", description: "Samsung · 4GB RAM · 128GB storage", price: 177, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-m36-6-128", name: "Samsung Galaxy M36 6/128GB", category: "Phones", description: "Samsung · 6GB RAM · 128GB storage", price: 250, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-m47-6-128", name: "Samsung Galaxy M47 6/128GB", category: "Phones", description: "Samsung · 6GB RAM · 128GB storage", price: 285, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-f07-4-64", name: "Samsung Galaxy F07 4/64GB", category: "Phones", description: "Samsung · 4GB RAM · 64GB storage", price: 123, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-f70e-4-128", name: "Samsung Galaxy F70e 4/128GB", category: "Phones", description: "Samsung · 4GB RAM · 128GB storage", price: 165, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-f36-6-128", name: "Samsung Galaxy F36 6/128GB", category: "Phones", description: "Samsung · 6GB RAM · 128GB storage", price: 225, badge: "Samsung", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-tab-a11-4-64", name: "Samsung Galaxy Tab A11 4/64GB", category: "Tablets", description: "Samsung tablet · 4GB RAM · 64GB storage", price: 155, badge: "Samsung", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-tab-a11-8-128", name: "Samsung Galaxy Tab A11 8/128GB", category: "Tablets", description: "Samsung tablet · 8GB RAM · 128GB storage", price: 220, badge: "Samsung", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-tab-a11-plus-6-128", name: "Samsung Galaxy Tab A11 Plus 6/128GB", category: "Tablets", description: "Samsung tablet · 6GB RAM · 128GB storage", price: 250, badge: "Samsung", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-tab-a11-plus-8-256", name: "Samsung Galaxy Tab A11 Plus 8/256GB", category: "Tablets", description: "Samsung tablet · 8GB RAM · 256GB storage", price: 340, badge: "Samsung", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=700&q=85" },
+    { id: "samsung-zfold8-ultra-12-512", name: "Samsung ZFold8 Ultra 12/512GB", category: "Tablets", description: "Samsung foldable · 12GB RAM · 512GB storage", price: 1900, badge: "Samsung", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=700&q=85" },
+    { id: "redmi-a5-3-64", name: "Redmi A5 3/64GB", category: "Phones", description: "Redmi · 3GB RAM · 64GB storage", price: 125, badge: "Redmi", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" },
+    { id: "redmi-a5-4-128", name: "Redmi A5 4/128GB", category: "Phones", description: "Redmi · 4GB RAM · 128GB storage", price: 138, badge: "Redmi", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" },
+    { id: "redmi-a7-3-64", name: "Redmi A7 3/64GB", category: "Phones", description: "Redmi · 3GB RAM · 64GB storage", price: 115, badge: "Redmi", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" },
+    { id: "redmi-a7pro-3-64", name: "Redmi A7 Pro 3/64GB", category: "Phones", description: "Redmi · 3GB RAM · 64GB storage", price: 125, badge: "Redmi", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" },
+    { id: "redmi-a7pro-4-128", name: "Redmi A7 Pro 4/128GB", category: "Phones", description: "Redmi · 4GB RAM · 128GB storage", price: 135, badge: "Redmi", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" },
+    { id: "redmi-15c-4-128", name: "Redmi 15C 4/128GB", category: "Phones", description: "Redmi · 4GB RAM · 128GB storage", price: 145, badge: "Redmi", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" },
+    { id: "redmi-15c-8-256", name: "Redmi 15C 8/256GB", category: "Phones", description: "Redmi · 8GB RAM · 256GB storage", price: 180, badge: "Redmi", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" },
+    { id: "redmi-note-15-8-256", name: "Redmi Note 15 8/256GB", category: "Phones", description: "Redmi · 8GB RAM · 256GB storage", price: 240, badge: "Redmi", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" },
+    { id: "redmi-note-17-pro-256", name: "Redmi Note 17 Pro 256GB", category: "Phones", description: "Redmi · 256GB storage", price: 340, badge: "Redmi", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" },
+    { id: "redmi-note-17-pro-max-256", name: "Redmi Note 17 Pro Max 256GB", category: "Phones", description: "Redmi · 256GB storage", price: 445, badge: "Redmi", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" },
+    { id: "itel-s26-ultra-8-256", name: "Itel S26 Ultra 8/256GB", category: "Phones", description: "Itel · 8GB RAM · 256GB storage", price: 185, badge: "Itel", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" },
+    { id: "itel-power80-4-128", name: "Itel Power80 4/128GB", category: "Phones", description: "Itel · 4GB RAM · 128GB storage", price: 152, badge: "Itel", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" },
+    { id: "itel-city200-4-128", name: "Itel City200 4/128GB", category: "Phones", description: "Itel · 4GB RAM · 128GB storage", price: 123, badge: "Itel", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" },
+    { id: "itel-vista-tab-30-4-128", name: "Itel Vista Tab 30 4/128GB", category: "Tablets", description: "Itel tablet · 4GB RAM · 128GB storage", price: 135, badge: "Itel", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=700&q=85" },
+    { id: "villaon-v25-2-32", name: "Villaon V25 2/32GB", category: "Phones", description: "Villaon · 2GB RAM · 32GB storage", price: 59, badge: "Villaon", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" }
 ];
 
 const state = {

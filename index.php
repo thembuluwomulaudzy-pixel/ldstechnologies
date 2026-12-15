@@ -117,6 +117,7 @@ $year = date('Y');
                 <div class="filters" role="group" aria-label="Filter products">
                     <button class="filter active" data-filter="All">All</button>
                     <button class="filter" data-filter="Phones">Phones</button>
+                    <button class="filter" data-filter="Tablets">Tablets</button>
                     <button class="filter" data-filter="Laptops">Laptops</button>
                     <button class="filter" data-filter="Accessories">Accessories</button>
                 </div>

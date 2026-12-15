@@ -17,7 +17,7 @@ A responsive PHP storefront for LDS Technologies with a Firebase/Firestore-ready
 2. In `assets/js/firebase-config.js`, replace every `YOUR_...` value with your Firebase Web App configuration.
 3. Create a Firestore collection named `products`. Each product document should have:
    - `name` (string)
-   - `category` (`Phones`, `Laptops`, or `Accessories`)
+   - `category` (`Phones`, `Tablets`, `Laptops`, or `Accessories`)
    - `description` (string)
    - `price` (number)
    - `badge` (string, optional)
