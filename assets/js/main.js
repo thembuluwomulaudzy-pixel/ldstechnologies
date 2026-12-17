@@ -54,7 +54,18 @@ const fallbackProducts = [
     { id: "lenovo-thinkpad-t470s-i5", name: "Lenovo ThinkPad T470s", category: "Laptops", description: "Intel 7th Gen Core i5 · Intel HD Graphics 620 · 8GB RAM · 256GB SSD · 14-inch FHD · Black carbon-fiber body · Windows 11 Pro", price: 260, badge: "Lenovo", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=85" },
     { id: "dell-latitude-5400-i5", name: "Dell Latitude 5400", category: "Laptops", description: "Intel 8th Gen Core i5 · Intel UHD Graphics 620 · 8GB RAM · 256GB SSD · 14-inch FHD · Matte black body · Windows 11 Pro", price: 270, badge: "Dell", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=85" },
     { id: "hp-elitebook-840-g6-i5", name: "HP EliteBook 840 G6", category: "Laptops", description: "Intel 8th Gen Core i5 · Intel UHD Graphics 620 · 8GB RAM · 256GB SSD · 14-inch FHD · Silver aluminum body · Windows 11 Pro", price: 320, badge: "HP", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=85" },
-    { id: "hp-elitebook-830-g7-touch-i5", name: "HP EliteBook 830 G7 Touch", category: "Laptops", description: "Intel 10th Gen Core i5 · Intel UHD Graphics · 8GB RAM · 256GB SSD · 13.3-inch touchscreen FHD · Silver aluminum body · Windows 11 Pro", price: 370, badge: "HP", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=85" }
+    { id: "hp-elitebook-830-g7-touch-i5", name: "HP EliteBook 830 G7 Touch", category: "Laptops", description: "Intel 10th Gen Core i5 · Intel UHD Graphics · 8GB RAM · 256GB SSD · 13.3-inch touchscreen FHD · Silver aluminum body · Windows 11 Pro", price: 370, badge: "HP", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=85" },
+    { id: "tempered-glass", name: "Tempered Glass", category: "Accessories", description: "Contact us for availability and pricing.", price: null, image: "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=700&q=85" },
+    { id: "back-lids", name: "Back Lids", category: "Accessories", description: "Contact us for availability and pricing.", price: null, image: "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=700&q=85" },
+    { id: "pouches", name: "Pouches", category: "Accessories", description: "Contact us for availability and pricing.", price: null, image: "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=700&q=85" },
+    { id: "fast-charging-heads", name: "Fast Charging Heads", category: "Accessories", description: "Contact us for availability and pricing.", price: null, image: "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=700&q=85" },
+    { id: "complete-c-type-chargers", name: "Complete C-Type Chargers", category: "Accessories", description: "Contact us for availability and pricing.", price: null, image: "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=700&q=85" },
+    { id: "buku-headphones-earpods", name: "Buku Headphones / Earpods", category: "Accessories", description: "Contact us for availability and pricing.", price: null, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85" },
+    { id: "wireless-headphones", name: "Wireless Headphones", category: "Accessories", description: "Contact us for availability and pricing.", price: null, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85" },
+    { id: "c-type-earphones", name: "C-Type Earphones", category: "Accessories", description: "Contact us for availability and pricing.", price: null, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85" },
+    { id: "s4-bonne-voix-earphones", name: "S4 Bonne Voix Earphones", category: "Accessories", description: "Contact us for availability and pricing.", price: null, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85" },
+    { id: "power-bank", name: "Power Bank", category: "Accessories", description: "Contact us for availability and pricing.", price: null, image: "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=700&q=85" },
+    { id: "charging-panel", name: "Charging Panel", category: "Accessories", description: "Contact us for availability and pricing.", price: null, image: "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=700&q=85" }
 ];
 
 const state = {
@@ -113,6 +124,7 @@ async function loadProducts() {
 }
 
 function formatPrice(value) {
+    if (value === null || value === undefined || value === "") return "Price on request";
     return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(value || 0));
 }
 
@@ -173,7 +185,9 @@ function renderCart() {
     const count = state.cart.reduce((sum, item) => sum + item.quantity, 0);
     const total = state.cart.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
     elements.cartCount.textContent = count;
-    elements.cartTotal.textContent = formatPrice(total);
+    elements.cartTotal.textContent = state.cart.some(item => item.price === null || item.price === undefined || item.price === "")
+        ? "Price on request"
+        : formatPrice(total);
     elements.cartItems.innerHTML = state.cart.length ? state.cart.map(item => `
         <div class="cart-item">
             <img src="${item.image}" alt="">
@@ -186,7 +200,7 @@ function renderCart() {
                     <button data-quantity="${item.id}" data-change="1" aria-label="Increase quantity">+</button>
                 </div>
             </div>
-            <strong>${formatPrice(item.price * item.quantity)}</strong>
+            <strong>${item.price === null || item.price === undefined || item.price === "" ? "Price on request" : formatPrice(item.price * item.quantity)}</strong>
         </div>
     `).join("") : '<div class="cart-empty">Your cart is empty.</div>';
 }
