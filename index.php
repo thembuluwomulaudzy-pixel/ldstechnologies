@@ -270,6 +270,10 @@ $year = date('Y');
     </aside>
     <div class="page-overlay"></div>
     <div class="toast" role="status" aria-live="polite"></div>
+    <a class="whatsapp-chat" href="https://wa.me/263778672481" target="_blank" rel="noopener noreferrer" aria-label="Chat with LDS Technologies on WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.3-4.9a8.4 8.4 0 1 1 16.2-3.8Z"/><path d="M9 8.4c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4 0 .5l-.5.6c-.2.2-.2.4-.1.6.4.7 1 1.3 1.7 1.7.2.1.4.1.6-.1l.6-.5c.2-.1.3-.1.5 0l1.6.7c.3.1.4.3.4.5 0 .3-.2 1-.7 1.3-.5.4-1.1.5-1.8.3-1-.3-2.2-.8-3.4-2-1.1-1.1-1.8-2.4-2-3.4-.2-.7 0-1.4.4-1.8Z"/></svg>
+        <span>Chat on WhatsApp</span>
+    </a>
 
     <script type="module" src="assets/js/main.js"></script>
 </body>

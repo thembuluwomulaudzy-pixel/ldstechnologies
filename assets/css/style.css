@@ -569,6 +569,26 @@ footer { padding: 70px max(32px, calc((100vw - 1256px)/2)) 24px; background: #08
     transition: .3s;
 }
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
+.whatsapp-chat {
+    position: fixed;
+    z-index: 80;
+    right: 24px;
+    bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-radius: 999px;
+    background: #25d366;
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+    font-size: 13px;
+    font-weight: 800;
+    transition: background .2s, transform .2s;
+}
+.whatsapp-chat:hover { background: #1da851; transform: translateY(-2px); }
+.whatsapp-chat:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+.whatsapp-chat svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 1000px) {
     .hero { grid-template-columns: 1fr; }
@@ -640,6 +660,7 @@ footer { padding: 70px max(32px, calc((100vw - 1256px)/2)) 24px; background: #08
 }
 
 @media (max-width: 480px) {
+    .whatsapp-chat { right: 16px; bottom: 16px; padding: 12px 16px; }
     .hero h1 { font-size: 42px; }
     .hero-actions { flex-direction: column; align-items: stretch; }
     .hero-proof { display: none; }
