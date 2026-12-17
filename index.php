@@ -194,6 +194,16 @@ $year = date('Y');
                 <p class="eyebrow">Why LDS Technologies</p>
                 <h2>One partner for every part of your digital life.</h2>
                 <p>We believe technology should make life easier, not more complicated. That is why LDS Technologies brings quality products and dependable expertise together under one roof.</p>
+                <div class="about-purpose">
+                    <article>
+                        <h3>Our mission</h3>
+                        <p>To make technology useful, accessible, and dependable by providing quality gadgets and practical IT services that help people and businesses work, connect, and grow.</p>
+                    </article>
+                    <article>
+                        <h3>Our vision</h3>
+                        <p>To become a trusted technology partner known for reliable products, responsive service, and solutions that help our community thrive in a connected world.</p>
+                    </article>
+                </div>
                 <ul>
                     <li><span>✓</span> Honest advice and transparent pricing</li>
                     <li><span>✓</span> Skilled technicians and careful workmanship</li>
